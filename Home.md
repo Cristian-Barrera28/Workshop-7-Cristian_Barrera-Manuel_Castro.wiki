@@ -112,4 +112,4 @@ void loop() {
 
 ## Testing
 the implementation test is in the video, additionally we made the circuit in the tinkerCAD platform, this time, the TMP36 sensor was used. As for the simulation code in TinkerCAD, it is the same as the one used in the physical assembly, the only thing that varies is the equation to calculate the temperature. The link to access the simulation is as follows: [Workshop 7 - simulation in TinkerCAD](https://www.tinkercad.com/things/88dtOvXeGhh-workshop-7-manuel-casto-y-cristian-barrera)
-## Video
+
