@@ -10,11 +10,13 @@ In this wiki we explain the implementation of a 2-layer controller made up of 2 
 For this workshop we used:
 * 2 arduino UNO: master-slave
 * Computer; to program the arduino boards
-* LM35: temperature sensor 
+* LM35: temperature sensor which gives analog output
 
 About the LM35 sensor, it was necessary to consult the datasheet:
 
-LM35DZ Datasheet
+![lm35](https://github.com/Cristian-Barrera28/Workshop-7-Cristian_Barrera-Manuel_Castro/blob/main/lm35.png)
+
+taken from: [LM35DZ Datasheet](https://html.alldatasheet.com/html-pdf/517588/TI1/LM35/165/3/LM35.html)
 ## Activity Diagram
 
 ![Activity_diagram](https://github.com/Cristian-Barrera28/Workshop-7-Cristian_Barrera-Manuel_Castro/blob/main/Activity_diagram.png)
@@ -24,25 +26,27 @@ LM35DZ Datasheet
 ### Slave
 
 ```cpp
-
+// Library that allows communication by I2C
 #include <Wire.h>
 
-int PinEnvio = 9;
-int Sensor;
+// Variables
+int PinEnvio = 9; 
+int Sensor; // Variable for the analog input pin
 float Temperatura;
 float Value;
 
-int limite = 8000;
+int limite = 8000; // limits the records to 8000 then calculate the average
 
 void setup() {
-  Serial.begin(9600);
-  Wire.begin(PinEnvio);
+  Serial.begin(9600); // Start serial for output
+  Wire.begin(PinEnvio); // Join i2c bus with address #9
 }
 
 void loop() {
 
   Temperatura = 0;
 
+// Calculate the temperature
   for (int i = 0; i < limite; i++) {
 
     Sensor = analogRead(A0);
@@ -60,9 +64,9 @@ void loop() {
 
     Serial.println(t);
 
-    Wire.beginTransmission(PinEnvio); // transmit to device #9
+    Wire.beginTransmission(PinEnvio); // Transmit to device #9
     Wire.write(t); // sends x
-    Wire.endTransmission();
+    Wire.endTransmission(); // Stop transmitting
 
   }
 }
@@ -73,14 +77,16 @@ void loop() {
 
 ```cpp
 
+// Library that allows communication by I2C
 #include <Wire.h>
+
 float temperature = 1.0;
 
 void setup() {
-  Wire.begin(9);
-  Wire.onReceive(receiveEvent);
+  Wire.begin(9); // Join i2c bus with address #9
+  Wire.onReceive(receiveEvent); // Register event
 
-  pinMode(2, OUTPUT);
+  pinMode(2, OUTPUT); // Pin 2 as OUTPUT for LED
   Serial.begin(9600);
 }
 
@@ -89,6 +95,8 @@ void receiveEvent(int bytes) {
 }
 
 void loop() {
+
+// Condition for turning on or turning off the LED
   if (temperature >= 30) {
     digitalWrite(2, HIGH);
   } else {
