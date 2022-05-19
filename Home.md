@@ -23,6 +23,8 @@ taken from: [LM35DZ Datasheet](https://html.alldatasheet.com/html-pdf/517588/TI1
 
 ## Code Documentation
 
+The documentation of the code is in the comments inside the code. In short, the slave reads the data from the sensor and converts it to celsius.
+
 ### Slave
 
 ```cpp
@@ -72,6 +74,7 @@ void loop() {
 }
 
 ```
+The master receives the temperature and checks whether it exceeds 30°C or not, and in this way turns the LED on or off.
 
 ### Master
 
