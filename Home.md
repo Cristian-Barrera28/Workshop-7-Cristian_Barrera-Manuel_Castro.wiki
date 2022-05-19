@@ -7,11 +7,14 @@ In this wiki we explain the implementation of a 2-layer controller made up of 2 
 
 ![fig](https://github.com/Cristian-Barrera28/Workshop-7-Cristian_Barrera-Manuel_Castro/blob/main/arduino.png)
 
-For this workshop were used:
+For this workshop we used:
 * 2 arduino UNO: master-slave
 * Computer; to program the arduino boards
 * LM35: temperature sensor 
 
+About the LM35 sensor, it was necessary to consult the datasheet:
+
+LM35DZ Datasheet
 ## Activity Diagram
 
 ![Activity_diagram](https://github.com/Cristian-Barrera28/Workshop-7-Cristian_Barrera-Manuel_Castro/blob/main/Activity_diagram.png)
